@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Write a Review | FixMyNeed</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">FixMyNeed</a>
+
+        <a href="/customer/bookings" class="dashboard-btn">
+            My Bookings
+        </a>
+    </nav>
+
+    <section class="dashboard">
+
+        <div class="dashboard-heading">
+            <h1>Share Your <span>Experience</span></h1>
+            <p>Your feedback helps other customers choose the right service provider.</p>
+        </div>
+
+        <div class="profile-card">
+
+            <h2>Booking Details</h2>
+
+            <p>
+                <strong>Provider:</strong>
+                <span th:text="${booking.provider.name}"></span>
+            </p>
+
+            <p>
+                <strong>Service:</strong>
+                <span th:text="${booking.provider.serviceCategory}"></span>
+            </p>
+
+            <p th:if="${error != null}"
+               th:text="${error}"
+               style="color:red;">
+            </p>
+
+            <form th:action="@{/review/{id}(id=${booking.id})}"
+                  method="post">
+
+                <label for="rating">Your Rating</label>
+
+                <select id="rating" name="rating" required>
+                    <option value="">Select Rating</option>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Very Good</option>
+                    <option value="3">3 - Good</option>
+                    <option value="2">2 - Fair</option>
+                    <option value="1">1 - Poor</option>
+                </select>
+
+                <br><br>
+
+                <label for="reviewText">Write Your Review</label>
+
+                <textarea id="reviewText"
+                          name="reviewText"
+                          rows="5"
+                          maxlength="1000"
+                          placeholder="Share your experience..."
+                          required></textarea>
+
+                <br><br>
+
+                <button type="submit" class="dashboard-btn">
+                    Submit Review
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

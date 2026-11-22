@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Bookings | FixMyNeed</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">FixMyNeed</a>
+
+        <a href="/customer/dashboard" class="dashboard-btn">
+            Dashboard
+        </a>
+
+    </nav>
+
+    <section class="dashboard">
+
+        <div class="dashboard-heading">
+
+            <h1>My <span>Bookings</span></h1>
+
+            <p>
+                View your service requests, payment details and reviews.
+            </p>
+
+        </div>
+
+        <!-- Booking Details -->
+
+        <div class="profile-card"
+             th:each="booking : ${bookings}">
+
+            <h2>
+                Booking #
+                <span th:text="${booking.id}"></span>
+            </h2>
+
+            <p>
+                <strong>Provider:</strong>
+                <span th:text="${booking.provider.name}"></span>
+            </p>
+
+            <p>
+                <strong>Service:</strong>
+                <span th:text="${booking.provider.serviceCategory}"></span>
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                <span th:text="${booking.provider.phone}"></span>
+            </p>
+
+            <p>
+                <strong>Problem:</strong>
+                <span th:text="${booking.problemDescription}"></span>
+            </p>
+
+            <p>
+                <strong>Service Address:</strong>
+                <span th:text="${booking.serviceAddress}"></span>
+            </p>
+
+            <p>
+                <strong>Booking Date:</strong>
+                <span th:text="${#temporals.format(booking.createdAt, 'dd-MM-yyyy HH:mm')}"></span>
+            </p>
+
+            <p>
+                <strong>Booking Status:</strong>
+                <span th:text="${booking.bookingStatus}"></span>
+            </p>
+
+            <!-- Final Amount -->
+
+            <p th:if="${booking.finalAmount != null}">
+                <strong>Final Amount:</strong>
+                ₹<span th:text="${booking.finalAmount}"></span>
+            </p>
+
+            <!-- Payment Status -->
+
+            <p>
+                <strong>Payment Status:</strong>
+                <span th:text="${booking.paymentStatus}"></span>
+            </p>
+
+            <!-- Make Payment Button -->
+
+            <div th:if="${booking.bookingStatus == 'COMPLETED'
+                         and booking.paymentStatus == 'NOT_PAID'}">
+
+                <a th:href="@{/payment/{id}(id=${booking.id})}"
+                   class="dashboard-btn">
+                    Make Payment
+                </a>
+
+            </div>
+
+            <!-- Payment Method -->
+
+            <p th:if="${booking.paymentStatus == 'PAID'}">
+
+                <strong>Payment Method:</strong>
+
+                <span th:text="${booking.paymentMethod}"></span>
+
+            </p>
+
+            <!-- Write Review Button -->
+
+            <div th:if="${booking.bookingStatus == 'COMPLETED'
+                         and !reviewedBookingIds.contains(booking.id)}">
+
+                <a th:href="@{/review/{id}(id=${booking.id})}"
+                   class="dashboard-btn">
+                    Write Review
+                </a>
+
+            </div>
+
+            <!-- Review Submitted Message -->
+
+            <p th:if="${reviewedBookingIds.contains(booking.id)}">
+                Review Submitted
+            </p>
+
+        </div>
+
+        <!-- No Bookings Message -->
+
+        <p th:if="${bookings == null or #lists.isEmpty(bookings)}"
+           style="text-align:center; color:#77736B;">
+
+            You haven't made any bookings yet.
+
+        </p>
+
+    </section>
+
+</body>
+</html>

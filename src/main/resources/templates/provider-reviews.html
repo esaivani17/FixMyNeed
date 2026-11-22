@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Provider Reviews | FixMyNeed</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">FixMyNeed</a>
+
+        <a href="/customer/dashboard" class="dashboard-btn">
+            Dashboard
+        </a>
+
+    </nav>
+
+    <section class="dashboard">
+
+        <!-- Page Heading -->
+
+        <div class="dashboard-heading">
+
+            <h1>Customer <span>Reviews</span></h1>
+
+            <p>
+                See what customers say about this service provider.
+            </p>
+
+        </div>
+
+        <!-- Provider Information -->
+
+        <div class="profile-card">
+
+            <h2 th:text="${provider.name}"></h2>
+
+            <p>
+                <strong>Service Category:</strong>
+                <span th:text="${provider.serviceCategory}"></span>
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                <span th:text="${provider.location}"></span>
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                <span th:text="${provider.description}"></span>
+            </p>
+
+            <div class="divider"></div>
+
+            <h2>Overall Rating</h2>
+
+            <p>
+                <strong>Average Rating:</strong>
+
+                <span th:text="${#numbers.formatDecimal(averageRating, 1, 2)}"></span>
+                / 5
+            </p>
+
+            <p>
+                <strong>Total Reviews:</strong>
+
+                <span th:text="${reviewCount}"></span>
+            </p>
+
+        </div>
+
+        <!-- Customer Feedback Heading -->
+
+        <div class="dashboard-heading">
+
+            <h2>Customer Feedback</h2>
+
+            <p>
+                Reviews shared by customers after completing their services.
+            </p>
+
+        </div>
+
+        <!-- Individual Reviews -->
+
+        <div class="profile-card"
+             th:each="review : ${reviews}">
+
+            <h3 th:text="${review.customer.name}"></h3>
+
+            <p>
+                <strong>Rating:</strong>
+
+                <span th:text="${review.rating}"></span>
+                / 5
+            </p>
+
+            <p>
+                <strong>Review:</strong>
+
+                <span th:text="${review.reviewText}"></span>
+            </p>
+
+            <p>
+                <strong>Review Date:</strong>
+
+                <span th:text="${#temporals.format(review.createdAt, 'dd-MM-yyyy')}"></span>
+            </p>
+
+        </div>
+
+        <!-- No Reviews Message -->
+
+        <div class="profile-card"
+             th:if="${reviews == null or #lists.isEmpty(reviews)}">
+
+            <h3>No Reviews Yet</h3>
+
+            <p>
+                This provider hasn't received any customer reviews yet.
+            </p>
+
+        </div>
+
+        <br>
+
+        <a href="/provider/dashboard" class="dashboard-btn">
+            Back to Dashboard
+        </a>
+
+    </section>
+
+</body>
+</html>

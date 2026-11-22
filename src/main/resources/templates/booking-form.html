@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book a Service | FixMyNeed</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">FixMyNeed</a>
+
+        <a href="/customer/dashboard" class="dashboard-btn">
+            Dashboard
+        </a>
+    </nav>
+
+    <section class="auth-section">
+
+        <div class="auth-card">
+
+            <h1>Book Your Service</h1>
+
+            <p class="auth-description">
+                Tell us what service you need.
+                Your provider will review your request.
+            </p>
+
+            <div style="background:#F8F2E7;
+                        padding:18px;
+                        border-radius:10px;
+                        margin-bottom:20px;">
+
+                <p>
+                    <strong>Provider:</strong>
+                    <span th:text="${provider.name}">
+                        Provider Name
+                    </span>
+                </p>
+
+                <p style="margin-top:8px;">
+                    <strong>Service:</strong>
+                    <span th:text="${provider.serviceCategory}">
+                        Electrician
+                    </span>
+                </p>
+
+                <p style="margin-top:8px;">
+                    <strong>Location:</strong>
+                    <span th:text="${provider.location}">
+                        Madurai
+                    </span>
+                </p>
+
+            </div>
+
+            <form th:action="@{/booking/create}"
+                  method="post">
+
+                <input type="hidden"
+                       name="providerId"
+                       th:value="${provider.id}">
+
+                <label>Describe Your Problem</label>
+
+                <textarea name="problemDescription"
+                          placeholder="Explain the service you need..."
+                          maxlength="1000"
+                          required></textarea>
+
+                <label>Service Address</label>
+
+                <textarea name="serviceAddress"
+                          placeholder="Enter your complete service address..."
+                          maxlength="500"
+                          required></textarea>
+
+                <button type="submit" class="auth-submit">
+                    Submit Booking Request
+                </button>
+
+            </form>
+
+            <p class="auth-bottom">
+                <a th:href="@{/provider/details/{id}(id=${provider.id})}">
+                    Back to Provider Details
+                </a>
+            </p>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | FixMyNeed</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <a href="/" class="logo">
+            FixMyNeed<span>.</span>
+        </a>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Registration Section -->
+    <section class="auth-section">
+
+        <div class="auth-card">
+
+            <p class="small-heading">JOIN FIXMYNEED</p>
+
+            <h1>Create Your Account</h1>
+
+            <p class="auth-description">
+                Register to find or provide trusted home services.
+            </p>
+<p th:if="${error}" th:text="${error}"
+   class="validation-error"></p>
+
+            <!-- Registration Form -->
+            <form action="/register" method="post" id="registerForm">
+
+                <!-- Full Name -->
+                <label>Full Name</label>
+
+                <input type="text"
+                       name="name"
+                       placeholder="Enter your full name"
+                       required
+                       maxlength="100">
+
+
+                <!-- Email -->
+                <label>Email Address</label>
+
+                <input type="email"
+                       name="email"
+                       id="email"
+                       placeholder="example@gmail.com"
+                       required
+                       maxlength="100">
+
+                <small id="emailError" class="validation-error"></small>
+
+
+                <!-- Phone -->
+                <label>Phone Number</label>
+
+                <input type="tel"
+                       name="phone"
+                       id="phone"
+                       placeholder="Enter 10-digit mobile number"
+                       required
+                       maxlength="10"
+                       inputmode="numeric"
+                       pattern="[6-9][0-9]{9}">
+
+                <small id="phoneError" class="validation-error"></small>
+
+
+                <!-- Password -->
+                <label>Password</label>
+
+                <input type="password"
+                       name="password"
+                       placeholder="Create a password"
+                       required
+                       minlength="8">
+
+
+                <!-- Account Type -->
+                <label>Register As</label>
+
+                <select name="role" id="role" required>
+
+                    <option value="">Select account type</option>
+
+                    <option value="CUSTOMER">Customer</option>
+
+                    <option value="PROVIDER">Service Provider</option>
+
+                </select>
+
+
+                <!-- Provider Fields -->
+                <div id="providerFields" style="display:none;">
+
+                    <label>Service Category</label>
+
+                    <select name="serviceCategory" id="serviceCategory">
+
+                        <option value="">Select service</option>
+
+                        <option value="Electrician">Electrician</option>
+
+                        <option value="Plumber">Plumber</option>
+
+                        <option value="Carpenter">Carpenter</option>
+
+                        <option value="Painter">Painter</option>
+
+                        <option value="Cleaner">Cleaner</option>
+
+                        <option value="Appliance Repair">
+                            Appliance Repair
+                        </option>
+
+                    </select>
+
+
+                    <label>Location</label>
+
+                    <input type="text"
+                           name="location"
+                           id="location"
+                           placeholder="Enter your service location">
+
+
+                    <label>About Your Service</label>
+
+                    <textarea name="description"
+                              id="description"
+                              placeholder="Describe your services"></textarea>
+
+                </div>
+
+
+                <!-- Submit Button -->
+                <button type="submit" class="auth-submit">
+                    Create Account
+                </button>
+
+            </form>
+
+
+            <!-- Login Link -->
+            <p class="auth-bottom">
+
+                Already have an account?
+
+                <a href="/login">Login here</a>
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- JavaScript Validation -->
+    <script>
+
+        // Show provider fields
+        const role = document.getElementById("role");
+
+        const providerFields =
+            document.getElementById("providerFields");
+
+        const serviceCategory =
+            document.getElementById("serviceCategory");
+
+        const locationField =
+            document.getElementById("location");
+
+        role.addEventListener("change", function () {
+
+            if (this.value === "PROVIDER") {
+
+                providerFields.style.display = "block";
+
+                serviceCategory.required = true;
+                locationField.required = true;
+
+            } else {
+
+                providerFields.style.display = "none";
+
+                serviceCategory.required = false;
+                locationField.required = false;
+
+            }
+
+        });
+
+
+        // Email validation
+        const email = document.getElementById("email");
+
+        const emailError =
+            document.getElementById("emailError");
+
+        email.addEventListener("input", function () {
+
+            const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!pattern.test(email.value)) {
+
+                emailError.textContent =
+                    "Please enter a valid email address.";
+
+            } else {
+
+                emailError.textContent = "";
+
+            }
+
+        });
+
+
+        // Phone validation
+        const phone = document.getElementById("phone");
+
+        const phoneError =
+            document.getElementById("phoneError");
+
+        phone.addEventListener("input", function () {
+
+            phone.value = phone.value
+                .replace(/\D/g, "")
+                .slice(0, 10);
+
+            const pattern = /^[6-9][0-9]{9}$/;
+
+            if (!pattern.test(phone.value)) {
+
+                phoneError.textContent =
+                    "Enter a valid 10-digit mobile number.";
+
+            } else {
+
+                phoneError.textContent = "";
+
+            }
+
+        });
+
+
+        // Final form validation
+        const form = document.getElementById("registerForm");
+
+        form.addEventListener("submit", function (event) {
+
+            const emailPattern =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            const phonePattern =
+                /^[6-9][0-9]{9}$/;
+
+            if (!emailPattern.test(email.value)) {
+
+                emailError.textContent =
+                    "Please enter a valid email address.";
+
+                event.preventDefault();
+
+            }
+
+            if (!phonePattern.test(phone.value)) {
+
+                phoneError.textContent =
+                    "Enter a valid 10-digit mobile number.";
+
+                event.preventDefault();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

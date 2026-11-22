@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Reviews | FixMyNeed</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <a href="/" class="logo">FixMyNeed<span>.</span></a>
+
+        <div class="nav-buttons">
+            <a href="/customer/dashboard" class="dashboard-btn">
+                Dashboard
+            </a>
+
+            <a href="/logout" class="signup-btn">
+                Logout
+            </a>
+        </div>
+
+    </header>
+
+    <!-- Reviews Section -->
+    <section class="dashboard">
+
+        <div class="dashboard-heading">
+
+            <p class="small-heading">CUSTOMER FEEDBACK</p>
+
+            <h1>My <span>Reviews</span></h1>
+
+            <p>
+                View the feedback you have shared with service providers.
+            </p>
+
+        </div>
+
+        <!-- Review Cards -->
+        <div class="profile-card"
+             th:each="review : ${reviews}">
+
+            <h2 th:text="${review.provider.name}">
+                Provider Name
+            </h2>
+
+            <p>
+                <strong>Service:</strong>
+                <span th:text="${review.provider.serviceCategory}"></span>
+            </p>
+
+            <p>
+                <strong>Rating:</strong>
+
+                <span th:text="${review.rating}"></span> / 5
+            </p>
+
+            <p>
+                <strong>Your Review:</strong>
+            </p>
+
+            <p th:text="${review.reviewText}">
+                Review description
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+
+                <span th:text="${#temporals.format(review.createdAt, 'dd-MM-yyyy')}"></span>
+            </p>
+
+        </div>
+
+        <!-- No Reviews -->
+        <div class="profile-card"
+             th:if="${#lists.isEmpty(reviews)}">
+
+            <h2>No Reviews Yet</h2>
+
+            <p>
+                You haven't submitted any reviews yet.
+                Complete a service and share your experience.
+            </p>
+
+            <a href="/customer/bookings" class="dashboard-btn">
+                View My Bookings
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <a href="/" class="logo">FixMyNeed<span>.</span></a>
+
+        <p>Making everyday home services easier.</p>
+
+    </footer>
+
+</body>
+</html>

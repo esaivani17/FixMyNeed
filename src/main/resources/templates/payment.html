@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment | FixMyNeed</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">FixMyNeed</a>
+
+        <a href="/customer/bookings" class="dashboard-btn">
+            My Bookings
+        </a>
+    </nav>
+
+    <section class="dashboard">
+
+        <div class="dashboard-heading">
+            <h1>Complete Your <span>Payment</span></h1>
+            <p>Review your service details and select a payment method.</p>
+        </div>
+
+        <div class="profile-card">
+
+            <h2>Booking Details</h2>
+
+            <p>
+                <strong>Booking ID:</strong>
+                <span th:text="${booking.id}"></span>
+            </p>
+
+            <p>
+                <strong>Service Provider:</strong>
+                <span th:text="${booking.provider.name}"></span>
+            </p>
+
+            <p>
+                <strong>Service:</strong>
+                <span th:text="${booking.provider.serviceCategory}"></span>
+            </p>
+
+            <p>
+                <strong>Final Amount:</strong>
+                ₹<span th:text="${booking.finalAmount}"></span>
+            </p>
+
+            <form th:action="@{/payment/{id}(id=${booking.id})}"
+                  method="post">
+
+                <label for="paymentMethod">
+                    Select Payment Method
+                </label>
+
+                <select id="paymentMethod"
+                        name="paymentMethod"
+                        required>
+
+                    <option value="">Choose Payment Method</option>
+                    <option value="CASH">Cash</option>
+                    <option value="UPI">UPI</option>
+
+                </select>
+
+                <br><br>
+
+                <button type="submit" class="dashboard-btn">
+                    Confirm Payment
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

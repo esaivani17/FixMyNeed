@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Dashboard | FixMyNeed</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body id="top">
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <a href="#top" class="logo">FixMyNeed<span>.</span></a>
+
+        <nav>
+            <a href="#top">Home</a>
+            <a href="#services">Services</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="/" class="dashboard-btn">Go to Home</a>
+            <a href="/logout" class="signup-btn">Logout</a>
+        </div>
+
+    </header>
+
+    <!-- Customer Welcome Section -->
+    <section class="dashboard">
+
+        <div class="dashboard-heading">
+
+            <p class="small-heading">CUSTOMER DASHBOARD</p>
+
+            <h1>
+                Welcome, <span th:text="${user.name}">Customer</span>!
+            </h1>
+
+            <p>
+                Find trusted professionals for your everyday home needs.
+            </p>
+
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+
+                <div class="service-icon">🔍</div>
+
+                <h2>Find Services</h2>
+
+                <p>
+                    Explore local professionals by category and location.
+                </p>
+
+                <a href="#services" class="dashboard-btn">
+                    Explore Services
+                </a>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <div class="service-icon">📅</div>
+
+                <h2>My Bookings</h2>
+
+                <p>
+                    View and track your service booking requests.
+                </p>
+
+                <a href="/customer/bookings" class="dashboard-btn">
+                    View Bookings
+                </a>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <div class="service-icon">⭐</div>
+
+                <h2>My Reviews</h2>
+
+                <p>
+                    View the reviews you have submitted.
+                </p>
+
+                <a href="/customer/reviews" class="dashboard-btn">
+                    View Reviews
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Service Search -->
+        <section class="dashboard-services" id="services">
+
+            <h2>Explore Our Services</h2>
+
+            <p>
+                Select a service and enter your location to find providers.
+            </p>
+
+            <form action="/search" method="get" class="profile-card">
+
+                <!-- Identify Customer Dashboard Search -->
+                <input type="hidden" name="source" value="customer">
+
+                <label>Choose Service</label>
+
+                <select name="serviceCategory" required>
+
+                    <option value="">Select a service</option>
+                    <option value="Electrician">Electrician</option>
+                    <option value="Plumber">Plumber</option>
+                    <option value="Carpenter">Carpenter</option>
+                    <option value="Painter">Painter</option>
+                    <option value="Cleaner">Cleaner</option>
+                    <option value="Appliance Repair">Appliance Repair</option>
+
+                </select>
+
+                <label>Enter Your Location</label>
+
+                <input type="text"
+                       name="location"
+                       placeholder="Enter your city or area"
+                       required>
+
+                <button type="submit" class="dashboard-btn">
+                    Search Providers
+                </button>
+
+            </form>
+
+            <!-- Popular Services -->
+            <div class="service-grid">
+
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>Electrician</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Plumber</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🪚</div>
+                    <h3>Carpenter</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Painter</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🧹</div>
+                    <h3>Cleaner</h3>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🛠️</div>
+                    <h3>Appliance Repair</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <a href="/" class="logo">FixMyNeed<span>.</span></a>
+
+        <p>Making everyday home services easier.</p>
+
+    </footer>
+
+</body>
+</html>

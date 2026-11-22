@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Provider Details | FixMyNeed</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">FixMyNeed</a>
+
+        <a href="/customer/dashboard" class="dashboard-btn">
+            Dashboard
+        </a>
+    </nav>
+
+    <section class="dashboard">
+
+        <div class="dashboard-heading">
+            <h1>Service Provider <span>Details</span></h1>
+            <p>Get to know your service professional.</p>
+        </div>
+
+        <div class="profile-card">
+
+            <h2 th:text="${provider.name}">
+                Provider Name
+            </h2>
+
+            <p>
+                <strong>Service Category:</strong>
+                <span th:text="${provider.serviceCategory}">
+                    Electrician
+                </span>
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                <span th:text="${provider.location}">
+                    Madurai
+                </span>
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                <span th:text="${provider.phone}">
+                    9876543210
+                </span>
+            </p>
+
+            <p>
+                <strong>About the Service:</strong>
+            </p>
+
+            <p th:text="${provider.description}">
+                Service description
+            </p>
+
+            <p style="color:#174A2B;">
+                ● Available for service requests
+            </p>
+
+            <a th:href="@{/booking/create/{id}(id=${provider.id})}"
+               class="dashboard-btn">
+                Book Service
+            </a>
+
+        </div>
+
+        <p>
+            <a href="/customer/dashboard">
+                Back to Dashboard
+            </a>
+        </p>
+
+    </section>
+
+</body>
+</html>

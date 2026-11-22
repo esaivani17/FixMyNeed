@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | FixMyNeed</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">FixMyNeed<span>.</span></a>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/register">Register</a>
+        </nav>
+    </header>
+
+    <section class="auth-section">
+
+        <div class="auth-card">
+
+            <p class="small-heading">WELCOME BACK</p>
+
+            <h1>Login to FixMyNeed</h1>
+
+            <p class="auth-description">
+                Sign in to continue to your account.
+            </p>
+
+            <form action="/login" method="post">
+
+                <label>Email Address</label>
+                <input type="email" name="email"
+                       placeholder="Enter your email" required>
+
+                <label>Password</label>
+                <input type="password" name="password"
+                       placeholder="Enter your password" required>
+
+                <button type="submit" class="auth-submit">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="auth-bottom">
+                Don't have an account?
+                <a href="/register">Create an account</a>
+            </p>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

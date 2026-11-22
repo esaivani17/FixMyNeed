@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provider Availability | FixMyNeed</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">FixMyNeed</a>
+        <a href="/provider/dashboard" class="dashboard-btn">Dashboard</a>
+    </nav>
+
+    <section class="auth-section">
+
+        <div class="auth-card">
+
+            <h1>Manage Availability</h1>
+
+            <p class="auth-description">
+                Let customers know whether you are currently available
+                for service requests.
+            </p>
+
+            <div style="background:#F8F2E7; padding:20px;
+                        border-radius:10px; margin-bottom:25px;">
+
+                <p style="margin-bottom:10px;">
+                    <strong>Provider:</strong>
+                    <span th:text="${user.name}">Provider Name</span>
+                </p>
+
+                <p>
+                    <strong>Service:</strong>
+                    <span th:text="${user.serviceCategory}">
+                        Electrician
+                    </span>
+                </p>
+
+            </div>
+
+            <div style="text-align:center; margin-bottom:25px;">
+
+                <p style="color:#77736B; margin-bottom:12px;">
+                    Your Current Status
+                </p>
+
+                <h2 th:if="${user.available}"
+                    style="color:#174A2B;">
+                    ● AVAILABLE
+                </h2>
+
+                <h2 th:unless="${user.available}"
+                    style="color:#C0392B;">
+                    ● NOT AVAILABLE
+                </h2>
+
+            </div>
+
+            <form action="/provider/availability" method="post">
+
+                <button type="submit"
+                        name="available"
+                        value="true"
+                        class="auth-submit">
+                    Turn ON Availability
+                </button>
+
+                <button type="submit"
+                        name="available"
+                        value="false"
+                        class="auth-submit"
+                        style="background:#77736B;">
+                    Turn OFF Availability
+                </button>
+
+            </form>
+
+            <p class="auth-bottom">
+                <a href="/provider/dashboard">
+                    Back to Dashboard
+                </a>
+            </p>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

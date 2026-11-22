@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | FixMyNeed</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">FixMyNeed</a>
+
+        <a href="/provider/dashboard" class="dashboard-btn">
+            Dashboard
+        </a>
+    </nav>
+
+    <section class="dashboard">
+
+        <div class="dashboard-heading">
+            <h1>My <span>Profile</span></h1>
+            <p>Manage your personal and service information.</p>
+        </div>
+
+        <div class="profile-card">
+
+            <p th:if="${param.updated}"
+               style="color: green;">
+                Profile updated successfully!
+            </p>
+
+            <p th:if="${error}"
+               th:text="${error}"
+               style="color: red;">
+            </p>
+
+            <form action="/provider/profile" method="post">
+
+                <label>Full Name</label>
+                <input type="text"
+                       name="name"
+                       th:value="${provider.name}"
+                       required>
+
+                <label>Phone Number</label>
+                <input type="tel"
+                       name="phone"
+                       th:value="${provider.phone}"
+                       pattern="[6-9][0-9]{9}"
+                       maxlength="10"
+                       required>
+
+                <label>Email Address</label>
+                <input type="email"
+                       th:value="${provider.email}"
+                       readonly>
+
+                <label>Service Category</label>
+                <select name="serviceCategory" required>
+                    <option value="Electrician"
+                        th:selected="${provider.serviceCategory == 'Electrician'}">
+                        Electrician
+                    </option>
+
+                    <option value="Plumber"
+                        th:selected="${provider.serviceCategory == 'Plumber'}">
+                        Plumber
+                    </option>
+
+                    <option value="Carpenter"
+                        th:selected="${provider.serviceCategory == 'Carpenter'}">
+                        Carpenter
+                    </option>
+
+                    <option value="Painter"
+                        th:selected="${provider.serviceCategory == 'Painter'}">
+                        Painter
+                    </option>
+
+                    <option value="Cleaner"
+                        th:selected="${provider.serviceCategory == 'Cleaner'}">
+                        Cleaner
+                    </option>
+
+                    <option value="Appliance Repair"
+                        th:selected="${provider.serviceCategory == 'Appliance Repair'}">
+                        Appliance Repair
+                    </option>
+                </select>
+
+                <label>Location</label>
+                <input type="text"
+                       name="location"
+                       th:value="${provider.location}"
+                       required>
+
+                <label>Service Description</label>
+                <textarea name="description"
+                          rows="4"
+                          maxlength="1000"
+                          th:text="${provider.description}"
+                          placeholder="Describe your services..."></textarea>
+
+                <button type="submit" class="dashboard-btn">
+                    Save Changes
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

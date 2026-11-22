@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Requests | FixMyNeed</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">FixMyNeed</a>
+
+        <a href="/provider/dashboard" class="dashboard-btn">
+            Dashboard
+        </a>
+
+    </nav>
+
+    <section class="dashboard">
+
+        <div class="dashboard-heading">
+
+            <h1>Booking <span>Requests</span></h1>
+
+            <p>
+                View and manage service requests from customers.
+            </p>
+
+        </div>
+
+        <!-- Booking Details -->
+
+        <div class="profile-card"
+             th:each="booking : ${bookings}">
+
+            <h2>
+                Booking #
+                <span th:text="${booking.id}"></span>
+            </h2>
+
+            <p>
+                <strong>Customer:</strong>
+                <span th:text="${booking.customer.name}"></span>
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                <span th:text="${booking.customer.phone}"></span>
+            </p>
+
+            <p>
+                <strong>Problem:</strong>
+                <span th:text="${booking.problemDescription}"></span>
+            </p>
+
+            <p>
+                <strong>Service Address:</strong>
+                <span th:text="${booking.serviceAddress}"></span>
+            </p>
+
+            <p>
+                <strong>Booking Date:</strong>
+                <span th:text="${#temporals.format(booking.createdAt, 'dd-MM-yyyy HH:mm')}"></span>
+            </p>
+
+            <p>
+                <strong>Booking Status:</strong>
+                <span th:text="${booking.bookingStatus}"></span>
+            </p>
+
+            <!-- Accept and Reject Buttons -->
+
+            <div th:if="${booking.bookingStatus == 'PENDING'}">
+
+                <form th:action="@{/provider/booking/{id}/accept(id=${booking.id})}"
+                      method="post"
+                      style="display:inline;">
+
+                    <button type="submit" class="dashboard-btn">
+                        Accept Request
+                    </button>
+
+                </form>
+
+                <form th:action="@{/provider/booking/{id}/reject(id=${booking.id})}"
+                      method="post"
+                      style="display:inline;">
+
+                    <button type="submit"
+                            class="dashboard-btn"
+                            style="background:#77736B;">
+                        Reject Request
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- Complete Service Button -->
+
+            <div th:if="${booking.bookingStatus == 'ACCEPTED'}">
+
+                <a th:href="@{/provider/booking/{id}/complete(id=${booking.id})}"
+                   class="dashboard-btn">
+                    Complete Service
+                </a>
+
+            </div>
+
+            <!-- Final Amount -->
+
+            <p th:if="${booking.finalAmount != null}">
+                <strong>Final Amount:</strong>
+                ₹<span th:text="${booking.finalAmount}"></span>
+            </p>
+
+            <!-- Payment Status -->
+
+            <p>
+                <strong>Payment Status:</strong>
+                <span th:text="${booking.paymentStatus}"></span>
+            </p>
+
+        </div>
+
+        <!-- No Bookings Message -->
+
+        <p th:if="${bookings == null or #lists.isEmpty(bookings)}"
+           style="text-align:center; color:#77736B;">
+
+            You don't have any booking requests yet.
+
+        </p>
+
+    </section>
+
+</body>
+</html>

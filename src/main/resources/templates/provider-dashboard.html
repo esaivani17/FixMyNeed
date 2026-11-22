@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provider Dashboard | FixMyNeed</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="/" class="logo">FixMyNeed<span>.</span></a>
+
+        <nav>
+            <a href="/provider/dashboard">Home</a>
+            <a href="#services">My Services</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="/logout" class="signup-btn">Logout</a>
+        </div>
+    </header>
+
+    <!-- Dashboard -->
+    <section class="dashboard">
+
+        <div class="dashboard-heading">
+            <p class="small-heading">SERVICE PROVIDER DASHBOARD</p>
+
+            <h1>
+                Welcome, <span th:text="${user.name}">Provider</span>!
+            </h1>
+
+            <p>Manage your services and customer requests in one place.</p>
+        </div>
+
+        <!-- Provider Profile -->
+        <div class="profile-card">
+
+            <h2>My Service Profile</h2>
+
+            <p>
+                <strong>Name:</strong>
+                <span th:text="${user.name}"></span>
+            </p>
+
+            <p>
+                <strong>Category:</strong>
+                <span th:text="${user.serviceCategory}"></span>
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                <span th:text="${user.location}"></span>
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                <span th:text="${user.description}"></span>
+            </p>
+
+            <p>
+                <strong>Availability:</strong>
+                <span th:text="${user.available ? 'Available' : 'Unavailable'}"></span>
+            </p>
+
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <div class="service-icon">📩</div>
+                <h2>Booking Requests</h2>
+                <p>View customer requests and respond to bookings.</p>
+                <a href="/provider/bookings" class="dashboard-btn">
+                    View Requests
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="service-icon">🛠️</div>
+                <h2>My Services</h2>
+                <p>View and manage your service information.</p>
+                <a href="/provider/availability" class="dashboard-btn">
+                    Manage Availability
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="service-icon">⭐</div>
+                <h2>Customer Reviews</h2>
+                <p>View ratings and feedback from customers.</p>
+                <a th:href="@{/provider/reviews/{id}(id=${user.id})}"
+   class="dashboard-btn">
+    View Reviews
+</a>
+            </div>
+
+        </div>
+
+        <!-- Services -->
+        <section class="dashboard-services" id="services">
+            <h2>Your Service Information</h2>
+
+            <div class="service-card">
+                <h3 th:text="${user.serviceCategory}">Service Category</h3>
+                <p th:text="${user.description}">Service description</p>
+            </div>
+        </section>
+
+    </section>
+
+    <footer class="footer">
+        <a href="/" class="logo">FixMyNeed<span>.</span></a>
+        <p>Making everyday home services easier.</p>
+    </footer>
+
+</body>
+</html>
